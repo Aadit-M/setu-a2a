@@ -104,12 +104,14 @@ A full two-browser walkthrough with screenshots is in [docs/DEMO.md](docs/DEMO.m
 
 ### Prerequisites
 
-- **PostgreSQL 16** (`brew install postgresql@16 && brew services start postgresql@16` on macOS, or any hosted Postgres)
+- **PostgreSQL 16 or 17** (`brew install postgresql@16 && brew services start postgresql@16` on macOS, the installer from postgresql.org on Windows, or any hosted Postgres)
 - **Python 3.12** and [`uv`](https://docs.astral.sh/uv/) (installs the server and SDK)
 - **Node 20+** and npm (web app)
 - An **OpenAI API key** only if you want the LLM-backed demo agents
 
 No Docker and no Redis are needed.
+
+> **On Windows?** Follow [Windows setup (PowerShell)](#windows-setup-powershell) instead of steps 1 to 4 below: they assume `make` and a macOS/Linux shell.
 
 ### 1. Configure
 
@@ -141,6 +143,65 @@ make dev        # API on http://localhost:8000 (health: /healthz), web on http:/
 ```
 
 Open http://localhost:5173 and sign in with the admin you created.
+
+### Windows setup (PowerShell)
+
+Everything below runs in Windows PowerShell; no `make`, Bash or Docker is needed. Do it once per machine.
+
+**1. Install the tools.** Close and reopen PowerShell afterwards so the new commands are found.
+
+| Tool | Where |
+|---|---|
+| Git | git-scm.com |
+| PostgreSQL 16 or 17 | postgresql.org (Windows installer). Note the password you set for the `postgres` user and keep the service running (the default). |
+| uv | `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 \| iex"` (or `pip install uv`). uv fetches Python 3.12 itself if needed. |
+| Node.js 20+ | nodejs.org (LTS) |
+
+**2. Get the code and install dependencies.**
+
+```powershell
+git clone https://github.com/Aadit-M/setu-a2a.git
+cd setu-a2a
+cd server; uv sync; cd ..
+cd web; npm install; cd ..
+```
+
+**3. Configure.**
+
+```powershell
+Copy-Item .env.example .env
+notepad .env
+```
+
+Set the database line to include the `postgres` user and password, and add the demo admin (any email; a password of at least 10 characters):
+
+```
+DATABASE_URL=postgresql+asyncpg://postgres:YOUR_POSTGRES_PASSWORD@localhost:5432/setu
+DEMO_ADMIN_EMAIL=admin@acme.test
+DEMO_ADMIN_PASSWORD=choose-a-password
+```
+
+Leave `APP_ENV=dev`. If the Postgres password contains `@`, `:` or `/`, choose a simpler one: those characters break the URL.
+
+**4. Create the database, apply migrations and create the first admin.** Use `16` in the path if that is the version you installed; `createdb` asks for the Postgres password. The admin's email and password must match `DEMO_ADMIN_EMAIL` and `DEMO_ADMIN_PASSWORD`.
+
+```powershell
+& "C:\Program Files\PostgreSQL\17\bin\createdb.exe" -U postgres setu
+cd server
+.\.venv\Scripts\python.exe -m alembic upgrade head
+$env:ADMIN_PASSWORD = "choose-a-password"
+.\.venv\Scripts\python.exe -m app.cli bootstrap --org "Acme" --dept-name "Operations" --dept-slug ops --email admin@acme.test --name "Ada Admin"
+Remove-Item Env:ADMIN_PASSWORD
+cd ..
+```
+
+**5. Run a demo.** The launchers below start the API (port 8000), the web app (port 5173) and the demo agents in the background, so you do not need `make dev`. For example, Project Lighthouse:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\lighthouse-demo.ps1
+```
+
+Ports 8000, 5173 and the demo's agent ports (9401 to 9403 for Lighthouse) must be free. The launcher starts the Postgres service if it is stopped, which needs an administrator PowerShell; normally the service is already running.
 
 ### Try a demo
 
@@ -189,17 +250,21 @@ powershell -ExecutionPolicy Bypass -File .\scripts\ib-demo.ps1 -Stop
 
 **C. Project Lighthouse: information barrier & derived-leak demo** (Advisory private side, Research public side, Compliance Desk oversight, and Auditor; three A2A agents on ports 9401-9403, deterministic offline by default with optional OpenAI support via `LIGHTHOUSE_USE_LLM=1`):
 
-On Windows, launch everything and open 4 tiled browser screens (one profile per person):
+On Windows (after [Windows setup](#windows-setup-powershell)), launch everything and open 4 tiled browser screens (one profile per person). No API key is needed: the agents answer offline.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\lighthouse-demo.ps1
 ```
 
-Stop only the processes it started with:
+Each run seeds fresh rooms, so run it again before presenting to start clean. Options: `-Browser chrome` (instead of Edge), `-NoBrowser` (start and seed without opening windows; open them later with `.\scripts\open_demo_screens.ps1`). Sign in on each window with `demo-password-123`; a sign-in lasts `JWT_TTL_MINUTES` (60 by default).
+
+Stop only the processes it started (each with its child processes) with:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\lighthouse-demo.ps1 -Stop
 ```
+
+For a live presentation, the timed talk track is in [Nom_script.md](Nom_script.md).
 
 On macOS/Linux, keep `make dev` running and run:
 
