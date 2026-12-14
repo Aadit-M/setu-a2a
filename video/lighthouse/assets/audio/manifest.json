@@ -1,0 +1,507 @@
+{
+  "voice": "ElevenLabs Brian (eleven_turbo_v2_5)",
+  "padding": 1.2,
+  "total": 260.53,
+  "scenes": [
+    {
+      "id": "problem",
+      "chapter": "1 \u00b7 The problem",
+      "audio": "audio/problem.mp3",
+      "duration": 33.994,
+      "source": "elevenlabs",
+      "key": "f90665a31ea5933e",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 2.485,
+          "text": "Every investment bank runs a Chinese wall."
+        },
+        {
+          "start": 2.485,
+          "end": 7.245,
+          "text": "Private-side deal teams know things that public-side research must never publish."
+        },
+        {
+          "start": 7.245,
+          "end": 10.693,
+          "text": "Traditional barriers stop a person opening the wrong folder."
+        },
+        {
+          "start": 10.693,
+          "end": 14.998,
+          "text": "They do not stop an AI agent that read a confidential file from paraphrasing it"
+        },
+        {
+          "start": 14.998,
+          "end": 16.742,
+          "text": "into a harmless-looking summary."
+        },
+        {
+          "start": 16.742,
+          "end": 21.339,
+          "text": "This is Project Lighthouse: the story of a secret that nobody copied."
+        },
+        {
+          "start": 21.339,
+          "end": 24.184,
+          "text": "Harbor Foods is secretly buying Cascade Dairy."
+        },
+        {
+          "start": 24.184,
+          "end": 26.169,
+          "text": "Dan works the deal in Advisory."
+        },
+        {
+          "start": 26.169,
+          "end": 28.56,
+          "text": "Priya writes research on the public side."
+        },
+        {
+          "start": 28.56,
+          "end": 30.197,
+          "text": "Carla sits on the Compliance Desk."
+        },
+        {
+          "start": 30.197,
+          "end": 32.368,
+          "text": "And an auditor has to prove what happened."
+        },
+        {
+          "start": 32.368,
+          "end": 33.994,
+          "text": "Everything here is fictional."
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "chapter": "2 \u00b7 Architecture",
+      "audio": "audio/architecture.mp3",
+      "duration": 38.174,
+      "source": "elevenlabs",
+      "key": "f9b4e72f05df4a7f",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 6.59,
+          "text": "Three agents, each hosted independently: Deal-Analyst on port 9401,"
+        },
+        {
+          "start": 6.59,
+          "end": 12.295,
+          "text": "Research-Analyst on 9402, and Compliance-Reviewer on 9403."
+        },
+        {
+          "start": 12.295,
+          "end": 15.116,
+          "text": "They never talk to each other directly."
+        },
+        {
+          "start": 15.116,
+          "end": 17.252,
+          "text": "Every call goes through Setu."
+        },
+        {
+          "start": 17.252,
+          "end": 22.051,
+          "text": "Setu speaks A2A on both sides, checks a deterministic policy engine,"
+        },
+        {
+          "start": 22.051,
+          "end": 25.298,
+          "text": "verifies a delegation rooted in a real person,"
+        },
+        {
+          "start": 25.298,
+          "end": 29.038,
+          "text": "pauses for four-eyes approval when a rule demands it,"
+        },
+        {
+          "start": 29.038,
+          "end": 31.296,
+          "text": "signs every result with Ed25519,"
+        },
+        {
+          "start": 31.296,
+          "end": 35.178,
+          "text": "and appends every decision to a hash-chained audit log."
+        },
+        {
+          "start": 35.178,
+          "end": 38.174,
+          "text": "No language model sits anywhere in that governance path."
+        }
+      ]
+    },
+    {
+      "id": "s1",
+      "chapter": "3 \u00b7 Live walkthrough",
+      "audio": "audio/s1.mp3",
+      "duration": 20.294,
+      "source": "elevenlabs",
+      "key": "1a459d4233e9b9a0",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 0.569,
+          "text": "Monday."
+        },
+        {
+          "start": 0.569,
+          "end": 5.143,
+          "text": "Dan asks the deal agent for Cascade Dairy's true EBITDA margin."
+        },
+        {
+          "start": 5.143,
+          "end": 7.349,
+          "text": "The room is private, Advisory only."
+        },
+        {
+          "start": 7.349,
+          "end": 10.866,
+          "text": "The answer comes from the confidential files: 19.4%,"
+        },
+        {
+          "start": 10.866,
+          "end": 15.465,
+          "text": "driven by a below-market milk contract with Northfield Co-operative."
+        },
+        {
+          "start": 15.465,
+          "end": 20.294,
+          "text": "Setu signs the result, so Dan knows exactly which agent said exactly this."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "chapter": "3 \u00b7 Live walkthrough",
+      "audio": "audio/s2.mp3",
+      "duration": 20.155,
+      "source": "elevenlabs",
+      "key": "2ac50aee35d2d6c1",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 1.683,
+          "text": "Then the finding spreads."
+        },
+        {
+          "start": 1.683,
+          "end": 5.886,
+          "text": "The deal agent contributes a Consumer Sector Summary to shared memory."
+        },
+        {
+          "start": 5.886,
+          "end": 9.195,
+          "text": "It names no deal, no buyer, and no margin figure."
+        },
+        {
+          "start": 9.195,
+          "end": 11.355,
+          "text": "A keyword filter would let it through."
+        },
+        {
+          "start": 11.355,
+          "end": 15.198,
+          "text": "Setu does not, because it tracks lineage, not words."
+        },
+        {
+          "start": 15.198,
+          "end": 20.155,
+          "text": "The summary descends from two private documents, so it is flagged as tainted."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "chapter": "3 \u00b7 Live walkthrough",
+      "audio": "audio/s3.mp3",
+      "duration": 16.625,
+      "source": "elevenlabs",
+      "key": "6ecd6aa7f5c65bf8",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 0.952,
+          "text": "Wednesday."
+        },
+        {
+          "start": 0.952,
+          "end": 4.377,
+          "text": "Priya asks her research agent to draft a note on the dairy sector."
+        },
+        {
+          "start": 4.377,
+          "end": 8.51,
+          "text": "Every claim that ships carries a numbered, verbatim public quote."
+        },
+        {
+          "start": 8.51,
+          "end": 11.849,
+          "text": "Two claims could only be supported by the tainted summary,"
+        },
+        {
+          "start": 11.849,
+          "end": 14.094,
+          "text": "so they are held for compliance review."
+        },
+        {
+          "start": 14.094,
+          "end": 16.625,
+          "text": "Priya is told how many, never why."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "chapter": "3 \u00b7 Live walkthrough",
+      "audio": "audio/s4.mp3",
+      "duration": 14.861,
+      "source": "elevenlabs",
+      "key": "c3abcc6abb5b403f",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 2.02,
+          "text": "The barrier holds both ways."
+        },
+        {
+          "start": 2.02,
+          "end": 4.051,
+          "text": "Priya's trace shows her own steps,"
+        },
+        {
+          "start": 4.051,
+          "end": 8.231,
+          "text": "plus one line saying that more are in rooms her department cannot see."
+        },
+        {
+          "start": 8.231,
+          "end": 10.728,
+          "text": "Her room list shows only her own desk."
+        },
+        {
+          "start": 10.728,
+          "end": 14.861,
+          "text": "Explaining the hold would itself leak that a private memory exists."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "chapter": "3 \u00b7 Live walkthrough",
+      "audio": "audio/s5.mp3",
+      "duration": 14.257,
+      "source": "elevenlabs",
+      "key": "d9a92669aada2d81",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 4.231,
+          "text": "Carla, on the Compliance Desk, sees exactly the two held claims,"
+        },
+        {
+          "start": 4.231,
+          "end": 7.14,
+          "text": "with every private lineage path spelled out."
+        },
+        {
+          "start": 7.14,
+          "end": 11.837,
+          "text": "A require-approval policy has paused the research agent's request,"
+        },
+        {
+          "start": 11.837,
+          "end": 14.257,
+          "text": "and her inbox asks for a decision."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "chapter": "3 \u00b7 Live walkthrough",
+      "audio": "audio/s6.mp3",
+      "duration": 10.124,
+      "source": "elevenlabs",
+      "key": "fe98053f5f79020d",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 3.628,
+          "text": "She denies release, and writes down why: no public support,"
+        },
+        {
+          "start": 3.628,
+          "end": 5.596,
+          "text": "removed from the published note."
+        },
+        {
+          "start": 5.596,
+          "end": 10.124,
+          "text": "The review task is rejected, and her reason goes into the audit trail."
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "chapter": "3 \u00b7 Live walkthrough",
+      "audio": "audio/s7.mp3",
+      "duration": 16.347,
+      "source": "elevenlabs",
+      "key": "1c2a992121f88f42",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 3.123,
+          "text": "Back on the public side, Priya asks for the note's status."
+        },
+        {
+          "start": 3.123,
+          "end": 8.332,
+          "text": "She gets a signed final note with only public receipts, and one neutral line:"
+        },
+        {
+          "start": 8.332,
+          "end": 12.527,
+          "text": "two claims removed by compliance, insufficient public support."
+        },
+        {
+          "start": 12.527,
+          "end": 16.347,
+          "text": "She publishes with confidence, and learns nothing about the deal."
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "chapter": "3 \u00b7 Live walkthrough",
+      "audio": "audio/s8.mp3",
+      "duration": 19.876,
+      "source": "elevenlabs",
+      "key": "fd53bd9df099b64a",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 1.892,
+          "text": "Finally, the regulator's view."
+        },
+        {
+          "start": 1.892,
+          "end": 6.687,
+          "text": "The auditor verifies the hash chain: intact, every link matches."
+        },
+        {
+          "start": 6.687,
+          "end": 9.636,
+          "text": "Carla's denial and her written reason are right there."
+        },
+        {
+          "start": 9.636,
+          "end": 15.279,
+          "text": "And on the same trace Priya saw, the auditor sees every step with nothing hidden:"
+        },
+        {
+          "start": 15.279,
+          "end": 19.876,
+          "text": "the delegation, the policy that required approval, and the denial."
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "chapter": "4 \u00b7 Why A2A + Setu",
+      "audio": "audio/why.mp3",
+      "duration": 41.378,
+      "source": "elevenlabs",
+      "key": "c8b658450169aee6",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 2.206,
+          "text": "Why not build this with what we have?"
+        },
+        {
+          "start": 2.206,
+          "end": 7.291,
+          "text": "With plain REST or gRPC, every agent needs its own polling and webhooks."
+        },
+        {
+          "start": 7.291,
+          "end": 11.179,
+          "text": "A2A gives standard Agent Card discovery, streaming progress,"
+        },
+        {
+          "start": 11.179,
+          "end": 14.872,
+          "text": "tasks that can pause for input, and structured artifacts."
+        },
+        {
+          "start": 14.872,
+          "end": 21.711,
+          "text": "MCP alone is vertical: it connects one agent to its tools."
+        },
+        {
+          "start": 21.711,
+          "end": 25.089,
+          "text": "Giving Research MCP access to the deal room would break the wall."
+        },
+        {
+          "start": 25.089,
+          "end": 29.176,
+          "text": "A2A is horizontal, agent to agent, across trust boundaries."
+        },
+        {
+          "start": 29.176,
+          "end": 33.992,
+          "text": "And a single-framework multi-agent system assumes one codebase and shared memory:"
+        },
+        {
+          "start": 33.992,
+          "end": 36.548,
+          "text": "that breaks across departments and vendors."
+        },
+        {
+          "start": 36.548,
+          "end": 41.378,
+          "text": "A2A keeps each team autonomous, and Setu is the shared control plane."
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "chapter": "5 \u00b7 Business benefits",
+      "audio": "audio/close.mp3",
+      "duration": 14.443,
+      "source": "elevenlabs",
+      "key": "29c11eb3ddc16edd",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 3.483,
+          "text": "So: AI speed, without surrendering the Chinese wall."
+        },
+        {
+          "start": 3.483,
+          "end": 5.979,
+          "text": "Humans step in only on the exceptions."
+        },
+        {
+          "start": 5.979,
+          "end": 8.429,
+          "text": "Need-to-know is enforced in both directions."
+        },
+        {
+          "start": 8.429,
+          "end": 12.307,
+          "text": "And every decision carries cryptographic, regulator-ready proof."
+        },
+        {
+          "start": 12.307,
+          "end": 14.443,
+          "text": "Project Lighthouse, on Setu."
+        }
+      ]
+    }
+  ]
+}

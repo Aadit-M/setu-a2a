@@ -1,0 +1,8 @@
+{
+  "trace_id": "65ae0463a2b1a1cb5204dc189097d606",
+  "priya_hidden_spans": 4,
+  "audit_verify": "Intact: 224 events, every link matches.",
+  "auditor_hidden_spans": 0,
+  "auditor_trace_summary": "7 steps in trace 65ae0463a2b1a1cb5204dc189097d606",
+  "priya_trace_summary": null
+}

@@ -1,0 +1,104 @@
+{
+  "engine": "elevenlabs",
+  "elevenlabs": {
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "voice_name": "Brian",
+    "model_id": "eleven_turbo_v2_5",
+    "voice_settings": { "stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": true, "speed": 1.1 },
+    "say": {
+      "Ed25519": "E-D 25519",
+      "9401": "ninety-four oh-one",
+      "9402": "ninety-four oh-two",
+      "9403": "ninety-four oh-three",
+      "gRPC": "G-R-P-C",
+      "A2A": "A-to-A"
+    }
+  },
+  "voice": "en-US-AndrewNeural",
+  "rate": "+12%",
+  "say": {
+    "Ed25519": "E D 25519",
+    "19.4%": "nineteen point four percent",
+    "9401": "ninety-four oh one",
+    "9402": "ninety-four oh two",
+    "9403": "ninety-four oh three",
+    "gRPC": "G R P C",
+    "MCP": "M C P",
+    "A2A": "A to A",
+    "EBITDA": "ee-bit-dah"
+  },
+  "scenes": [
+    {
+      "id": "problem",
+      "chapter": "1 · The problem",
+      "visual": "Title card, then the problem in one line: a firewall stops people opening folders, not agents paraphrasing what they read. Cast cards for Dan, Priya, Carla and the Auditor; the fictional Harbor Foods / Cascade Dairy deal.",
+      "text": "Every investment bank runs a Chinese wall. Private-side deal teams know things that public-side research must never publish. Traditional barriers stop a person opening the wrong folder. They do not stop an AI agent that read a confidential file from paraphrasing it into a harmless-looking summary. This is Project Lighthouse: the story of a secret that nobody copied. Harbor Foods is secretly buying Cascade Dairy. Dan works the deal in Advisory. Priya writes research on the public side. Carla sits on the Compliance Desk. And an auditor has to prove what happened. Everything here is fictional."
+    },
+    {
+      "id": "architecture",
+      "chapter": "2 · Architecture",
+      "visual": "Animated diagram: three independently hosted A2A agents (:9401, :9402, :9403) connect only to Setu in the middle. Setu's six controls light up in turn. Banner: no LLM in the governance path.",
+      "text": "Three agents, each hosted independently: Deal-Analyst on port 9401, Research-Analyst on 9402, and Compliance-Reviewer on 9403. They never talk to each other directly. Every call goes through Setu. Setu speaks A2A on both sides, checks a deterministic policy engine, verifies a delegation rooted in a real person, pauses for four-eyes approval when a rule demands it, signs every result with Ed25519, and appends every decision to a hash-chained audit log. No language model sits anywhere in that governance path."
+    },
+    {
+      "id": "s1",
+      "chapter": "3 · Live walkthrough",
+      "visual": "01-dan-deal-room.png. Callouts: private Advisory room; 19.4% and Northfield Co-operative; signed by Setu.",
+      "text": "Monday. Dan asks the deal agent for Cascade Dairy's true EBITDA margin. The room is private, Advisory only. The answer comes from the confidential files: 19.4%, driven by a below-market milk contract with Northfield Co-operative. Setu signs the result, so Dan knows exactly which agent said exactly this."
+    },
+    {
+      "id": "s2",
+      "chapter": "3 · Live walkthrough",
+      "visual": "02-tainted-summary.png. Callouts: shared-memory contribution by Deal-Analyst; summary with no deal terms; TAINTED lineage to two PRIVATE files.",
+      "text": "Then the finding spreads. The deal agent contributes a Consumer Sector Summary to shared memory. It names no deal, no buyer, and no margin figure. A keyword filter would let it through. Setu does not, because it tracks lineage, not words. The summary descends from two private documents, so it is flagged as tainted."
+    },
+    {
+      "id": "s3",
+      "chapter": "3 · Live walkthrough",
+      "visual": "03-priya-draft-note.png. Callouts: public-side Research room; verbatim public receipts [1] to [3]; 2 claims held; signed by Setu.",
+      "text": "Wednesday. Priya asks her research agent to draft a note on the dairy sector. Every claim that ships carries a numbered, verbatim public quote. Two claims could only be supported by the tainted summary, so they are held for compliance review. Priya is told how many, never why."
+    },
+    {
+      "id": "s4",
+      "chapter": "3 · Live walkthrough",
+      "visual": "04-priya-hidden-trace.png then 04b-priya-rooms-isolated.png. Callouts: amber line that 4 more steps are hidden; only her own spans; a single room in her list.",
+      "text": "The barrier holds both ways. Priya's trace shows her own steps, plus one line saying that more are in rooms her department cannot see. Her room list shows only her own desk. Explaining the hold would itself leak that a private memory exists."
+    },
+    {
+      "id": "s5",
+      "chapter": "3 · Live walkthrough",
+      "visual": "05-carla-held-claims-and-inbox.png then 05b-carla-inbox-approval.png. Callouts: only the 2 held claims; exact private lineage paths; approval card with Approve / Deny.",
+      "text": "Carla, on the Compliance Desk, sees exactly the two held claims, with every private lineage path spelled out. A require-approval policy has paused the research agent's request, and her inbox asks for a decision."
+    },
+    {
+      "id": "s6",
+      "chapter": "3 · Live walkthrough",
+      "visual": "06-carla-denied-reason.png then 06b-carla-decision-recorded.png. Callouts: the written reason; Deny; claim.review rejected.",
+      "text": "She denies release, and writes down why: no public support, removed from the published note. The review task is rejected, and her reason goes into the audit trail."
+    },
+    {
+      "id": "s7",
+      "chapter": "3 · Live walkthrough",
+      "visual": "07-priya-final-note.png. Callouts: current-status note; public receipts only; neutral removal line; signed by Setu.",
+      "text": "Back on the public side, Priya asks for the note's status. She gets a signed final note with only public receipts, and one neutral line: two claims removed by compliance, insufficient public support. She publishes with confidence, and learns nothing about the deal."
+    },
+    {
+      "id": "s8",
+      "chapter": "3 · Live walkthrough",
+      "visual": "08-auditor-verify-chain.png then 08b-auditor-full-trace.png. Callouts: Intact; approval.denied by Carla; her note on the chain; hash and previous hash; 7 of 7 steps, nothing hidden.",
+      "text": "Finally, the regulator's view. The auditor verifies the hash chain: intact, every link matches. Carla's denial and her written reason are right there. And on the same trace Priya saw, the auditor sees every step with nothing hidden: the delegation, the policy that required approval, and the denial."
+    },
+    {
+      "id": "why",
+      "chapter": "4 · Why A2A + Setu",
+      "visual": "Three animated comparison cards: plain REST/gRPC vs A2A; MCP alone (vertical, agent-to-tool) vs A2A (horizontal, agent-to-agent); single-framework multi-agent vs federated A2A with Setu as control plane.",
+      "text": "Why not build this with what we have? With plain REST or gRPC, every agent needs its own polling and webhooks. A2A gives standard Agent Card discovery, streaming progress, tasks that can pause for input, and structured artifacts. MCP alone is vertical: it connects one agent to its tools. Giving Research MCP access to the deal room would break the wall. A2A is horizontal, agent to agent, across trust boundaries. And a single-framework multi-agent system assumes one codebase and shared memory: that breaks across departments and vendors. A2A keeps each team autonomous, and Setu is the shared control plane."
+    },
+    {
+      "id": "close",
+      "chapter": "5 · Business benefits",
+      "visual": "Four benefit tiles appear in turn, then the closing title.",
+      "text": "So: AI speed, without surrendering the Chinese wall. Humans step in only on the exceptions. Need-to-know is enforced in both directions. And every decision carries cryptographic, regulator-ready proof. Project Lighthouse, on Setu."
+    }
+  ]
+}
