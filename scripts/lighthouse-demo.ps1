@@ -102,6 +102,33 @@ if ($postgres) {
     $postgres.WaitForStatus("Running", [TimeSpan]::FromSeconds(30))
 }
 
+# Postgres installed without a Windows service (e.g. scoop): start it with pg_ctl if nothing
+# is listening on 5432 yet.
+$pgListening = Get-NetTCPConnection -State Listen -LocalPort 5432 -ErrorAction SilentlyContinue
+if (-not $pgListening) {
+    $pgData = [Environment]::GetEnvironmentVariable("PGDATA", "User")
+    $pgCtl = Get-Command pg_ctl.exe -ErrorAction SilentlyContinue
+    if (-not $pgCtl -and $pgData) {
+        $candidate = Join-Path (Split-Path -Parent $pgData) "bin\pg_ctl.exe"
+        if (Test-Path $candidate) { $pgCtl = Get-Item $candidate }
+    }
+    if ($pgCtl -and $pgData -and (Test-Path (Join-Path $pgData "PG_VERSION"))) {
+        $pgCtlPath = if ($pgCtl.Source) { $pgCtl.Source } else { $pgCtl.FullName }
+        Write-Host "Starting PostgreSQL from $pgData ..."
+        # Detached: the postmaster outlives pg_ctl and would hold an inherited pipe open forever.
+        $pgLog = Join-Path (Split-Path -Parent $pgData) "pg.log"
+        $pgProc = Start-Process -FilePath $pgCtlPath -ArgumentList @("-D", "`"$pgData`"", "-l", "`"$pgLog`"", "start") `
+            -WindowStyle Hidden -PassThru
+        $pgProc.WaitForExit(30000) | Out-Null
+        for ($i = 0; $i -lt 30 -and -not (Get-NetTCPConnection -State Listen -LocalPort 5432 -ErrorAction SilentlyContinue); $i++) {
+            Start-Sleep -Seconds 1
+        }
+        if (-not (Get-NetTCPConnection -State Listen -LocalPort 5432 -ErrorAction SilentlyContinue)) {
+            throw "Could not start PostgreSQL with pg_ctl (see $pgLog)."
+        }
+    }
+}
+
 New-Item -ItemType Directory -Force -Path $logDir | Out-Null
 $env:PYTHONPATH = "$root\examples"
 $started = [System.Collections.Generic.List[object]]::new()
